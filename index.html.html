@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رفيق الحياة</title>
+<style>
+:root{--teal:#55a5a2;--teal-dark:#398d8b;--navy:#20364d;--pale:#f1f2f4;--ink:#17283b;--muted:#657383}
+*{box-sizing:border-box}body{margin:0;background:#f7f8f8;color:var(--ink);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}
+.shell{width:min(100% - 32px,760px);margin:0 auto;padding:30px 0 54px}
+.brand{display:flex;align-items:center;justify-content:center;gap:24px;margin:22px auto 34px}
+.brand-mark{width:112px;height:112px;flex:none}
+.brand h1{font-size:clamp(2rem,6vw,3.5rem);margin:0;color:var(--navy);font-weight:800}
+.brand p{font-size:clamp(1.1rem,3vw,1.7rem);margin:8px 0 0}
+.panel{background:white;border-radius:25px;padding:clamp(20px,5vw,38px);box-shadow:0 10px 35px #1b34400d}
+.tabs{display:flex;background:var(--pale);padding:6px;border-radius:15px;margin-bottom:22px}
+.tabs button{flex:1;border:0;border-radius:11px;padding:13px 8px;background:transparent;color:var(--navy);font-weight:700}
+.tabs button.active{background:var(--teal);color:white}
+h2{margin:0 0 8px;color:var(--navy);font-size:1.65rem}
+.sub{color:var(--muted);margin:0 0 24px;line-height:1.8}
+.field{display:block;margin:15px 0;color:var(--navy);font-weight:700}
+.field input{display:block;width:100%;margin-top:8px;border:1px solid #d9e0e4;border-radius:13px;padding:14px 15px;background:#fbfcfc;outline:none}
+.field input:focus{border-color:var(--teal);box-shadow:0 0 0 3px #55a5a222}
+.primary{width:100%;border:0;border-radius:14px;background:var(--teal);color:white;padding:15px;font-weight:800;font-size:1.1rem;margin-top:12px}
+.primary:hover{background:var(--teal-dark)}
+.note{font-size:.85rem;color:var(--muted);line-height:1.8;margin:18px 0 0}
+.message{display:none;padding:12px;border-radius:12px;background:#fff2e7;color:#89521d;margin-top:14px;line-height:1.7}
+#services{display:none}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}
+.topline h2{margin:0}
+.smallbtn{border:1px solid #dce3e5;background:white;color:var(--navy);border-radius:12px;padding:10px 14px}
+.welcome{background:var(--teal);color:white;padding:22px;border-radius:18px;margin-bottom:22px}
+.welcome h2{color:white;margin-bottom:6px}.welcome p{margin:0;line-height:1.8}
+.quick{display:block;width:100%;border:0;background:var(--pale);color:var(--navy);padding:17px;border-radius:15px;font-size:1.1rem;font-weight:800;margin:12px 0}
+.quick.teal{background:var(--teal);color:white}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.service{border:0;background:white;border-radius:20px;min-height:190px;padding:22px 14px;box-shadow:0 6px 24px #1b34400a;color:var(--navy);font-weight:800;font-size:1.2rem;line-height:1.6}
+.service:hover{outline:2px solid #9bcac8}
+.service .ico{display:block;font-size:3rem;color:var(--teal);margin-bottom:10px}
+.detail{display:none;margin-top:18px;background:#f1f7f7;border:1px solid #d9eceb;border-radius:17px;padding:20px;line-height:1.9}
+.detail h3{margin:0 0 8px;color:var(--navy)}
+footer{text-align:center;color:#82909b;font-size:.85rem;margin-top:28px}
+@media(max-width:520px){.brand{gap:12px}.brand-mark{width:82px;height:82px}.grid{gap:10px}.service{min-height:160px;padding:16px 8px;font-size:1rem}.shell{padding-top:15px}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="brand">
+<svg class="brand-mark" viewBox="0 0 120 120" aria-label="شعار رفيق الحياة" role="img">
+<circle cx="78" cy="20" r="17" fill="#55a5a2"/>
+<path d="M64 38C35 37 13 57 13 82c0 22 19 34 43 34 21 0 39-9 48-24 7-12 7-29-2-42-4 20-18 34-36 37-17 3-29-5-37-17 7 23 26 35 47 31 15-3 26-14 30-28 7-25-12-47-42-35Z" fill="#55a5a2"/>
+<circle cx="48" cy="58" r="13" fill="white"/>
+<path d="M29 94c1-16 10-24 20-24s20 8 21 24v8H29Z" fill="white"/>
+</svg>
+<div><h1>رفيق الحياة</h1><p>مرحبًا بك في رفيق الحياة</p></div>
+</header>
+
+<section class="panel" id="auth">
+<div class="tabs">
+<button id="loginTab" class="active" type="button">تسجيل الدخول</button>
+<button id="signupTab" type="button">إنشاء حساب</button>
+</div>
+<div id="loginForm">
+<h2>أهلًا بعودتك</h2><p class="sub">سجّل الدخول للوصول إلى خدمات رفيق الحياة.</p>
+<label class="field">البريد الإلكتروني<input id="loginEmail" type="email" placeholder="name@example.com" autocomplete="email"></label>
+<label class="field">كلمة المرور<input id="loginPass" type="password" placeholder="أدخل كلمة المرور" autocomplete="current-password"></label>
+<button class="primary" id="loginBtn">تسجيل الدخول</button>
+</div>
+<div id="signupForm" hidden>
+<h2>إنشاء حساب جديد</h2><p class="sub">أنشئ حسابًا تجريبيًا للانتقال إلى صفحة الخدمات.</p>
+<label class="field">الاسم الكامل<input id="fullName" type="text" placeholder="اكتب اسمك" autocomplete="name"></label>
+<label class="field">البريد الإلكتروني<input id="signupEmail" type="email" placeholder="name@example.com" autocomplete="email"></label>
+<label class="field">كلمة المرور<input id="signupPass" type="password" placeholder="6 أحرف على الأقل" autocomplete="new-password"></label>
+<button class="primary" id="signupBtn">إنشاء الحساب</button>
+</div>
+<div class="message" id="message" role="status"></div>
+<p class="note">هذه نسخة أولية للعرض: بيانات الحساب التجريبية تُحفظ في هذا المتصفح فقط، وليست نظام تسجيل آمنًا أو قاعدة بيانات حقيقية.</p>
+</section>
+
+<section id="services">
+<div class="topline"><h2>الخدمات</h2><button class="smallbtn" id="logoutBtn">تسجيل الخروج</button></div>
+<div class="welcome"><h2 id="welcomeName">مرحبًا بك</h2><p>نحن هنا لنكون رفيقًا لك، ونقرّب إليك الخدمات والمساندة التي تحتاجها.</p></div>
+<button class="quick" data-detail="التواصل السريع">التواصل السريع</button>
+<button class="quick teal" data-detail="الخدمات">استكشف الخدمات</button>
+<div class="grid">
+<button class="service" data-detail="المرافق اليومي"><span class="ico">♙</span>المرافق اليومي</button>
+<button class="service" data-detail="الدعم الاجتماعي والنفسي"><span class="ico">♡</span>الدعم الاجتماعي<br>والنفسي</button>
+<button class="service" data-detail="المحتوى التوعوي"><span class="ico">▤</span>المحتوى التوعوي</button>
+<button class="service" data-detail="خدمات الطوارئ السريعة"><span class="ico">✚</span>خدمات الطوارئ<br>السريعة</button>
+</div>
+<div class="detail" id="detail" aria-live="polite"><h3 id="detailTitle"></h3><p id="detailText"></p></div>
+<footer>رفيق الحياة • معًا لحياة أكثر دعمًا وطمأنينة</footer>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const loginTab=$('loginTab'),signupTab=$('signupTab'),loginForm=$('loginForm'),signupForm=$('signupForm'),message=$('message');
+function showMessage(text){message.textContent=text;message.style.display='block'}
+function clearMessage(){message.textContent='';message.style.display='none'}
+function tab(which){clearMessage();const login=which==='login';loginForm.hidden=!login;signupForm.hidden=login;loginTab.classList.toggle('active',login);signupTab.classList.toggle('active',!login)}
+loginTab.onclick=()=>tab('login');signupTab.onclick=()=>tab('signup');
+function enter(name){$('auth').style.display='none';$('services').style.display='block';$('welcomeName').textContent='مرحبًا، '+name}
+$('signupBtn').onclick=()=>{
+ const name=$('fullName').value.trim(),email=$('signupEmail').value.trim().toLowerCase(),pass=$('signupPass').value;
+ if(!name||!email||pass.length<6){showMessage('يرجى إدخال الاسم والبريد الإلكتروني وكلمة مرور من 6 أحرف على الأقل.');return}
+ const users=JSON.parse(localStorage.getItem('rafiqUsers')||'{}');
+ if(users[email]){showMessage('هذا البريد مسجل مسبقًا. سجّل الدخول بدلًا من ذلك.');return}
+ users[email]={name,pass};localStorage.setItem('rafiqUsers',JSON.stringify(users));enter(name);
+};
+$('loginBtn').onclick=()=>{
+ const email=$('loginEmail').value.trim().toLowerCase(),pass=$('loginPass').value,users=JSON.parse(localStorage.getItem('rafiqUsers')||'{}');
+ if(!users[email]||users[email].pass!==pass){showMessage('تعذّر تسجيل الدخول. تأكد من البيانات أو أنشئ حسابًا تجريبيًا جديدًا.');return}
+ enter(users[email].name);
+};
+$('logoutBtn').onclick=()=>{$('services').style.display='none';$('auth').style.display='block';tab('login')};
+const descriptions={
+'المرافق اليومي':'هنا يمكن لاحقًا إضافة طلب مرافق يومي، وتحديد نوع المساعدة والوقت المناسب.',
+'الدعم الاجتماعي والنفسي':'مساحة للتوجيه والدعم الاجتماعي والنفسي، ويمكن ربطها لاحقًا بجهة مختصة.',
+'المحتوى التوعوي':'يمكن عرض مقالات وإرشادات ومواد توعوية موثوقة في هذا القسم.',
+'خدمات الطوارئ السريعة':'يمكن إضافة أرقام الطوارئ وخيارات طلب المساعدة العاجلة بعد تحديد الجهات المعتمدة.',
+'التواصل السريع':'يمكن إضافة نموذج تواصل أو قنوات اتصال رسمية بالمجتمع.',
+'الخدمات':'اختاري إحدى بطاقات الخدمات لمعرفة المزيد عنها.'
+};
+document.querySelectorAll('[data-detail]').forEach(btn=>btn.addEventListener('click',()=>{$('detailTitle').textContent=btn.dataset.detail;$('detailText').textContent=descriptions[btn.dataset.detail]||'سيتم إضافة تفاصيل هذه الخدمة قريبًا.';$('detail').style.display='block';$('detail').scrollIntoView({behavior:'smooth',block:'nearest'})}));
+</script>
+</body></html>
