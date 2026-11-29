@@ -6,173 +6,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>رفيق الحياة</title>
 <style>
-:root {
---teal:#55a5a2;
---navy:#20364d;
---pale:#f1f2f4;
---ink:#17283b;
---muted:#657383;
-}
-* {box-sizing:border-box}
-body {
-margin:0;
-background:#f7f8f8;
-color:var(--ink);
-font-family:Tahoma,Arial,sans-serif;
-}
-button,input,select {font:inherit}
-button {cursor:pointer}
-.shell {
-width:min(100% - 32px,760px);
-margin:auto;
-padding:25px 0 50px;
-}
-.brand {
-text-align:center;
-margin:25px auto 35px;
-}
-.brand h1 {
-font-size:2.8rem;
-color:var(--navy);
-margin:0;
-}
-.brand p {font-size:1.2rem}
-.panel {
-background:white;
-border-radius:22px;
-padding:25px;
-box-shadow:0 10px 35px #1b34400d;
-}
-.tabs {
-display:flex;
-background:var(--pale);
-padding:6px;
-border-radius:14px;
-margin-bottom:22px;
-}
-.tabs button {
-flex:1;
-border:0;
-padding:13px;
-border-radius:10px;
-background:transparent;
-color:var(--navy);
-font-weight:bold;
-}
-.tabs button.active {
-background:var(--teal);
-color:white;
-}
-h2,h3 {color:var(--navy)}
-.sub {
-color:var(--muted);
-line-height:1.8;
-}
-.field {
-display:block;
-margin:16px 0;
-color:var(--navy);
-font-weight:bold;
-}
-.field input,.field select {
-display:block;
-width:100%;
-margin-top:8px;
-border:1px solid #d9e0e4;
-border-radius:12px;
-padding:14px;
-background:#fbfcfc;
-}
-.primary {
-width:100%;
-border:0;
-border-radius:13px;
-background:var(--teal);
-color:white;
-padding:15px;
-font-weight:bold;
-font-size:1.05rem;
-margin-top:10px;
-}
-.note {
-font-size:.85rem;
-color:var(--muted);
-line-height:1.8;
-}
-.message {
-display:none;
-padding:12px;
-border-radius:12px;
-background:#eaf5f3;
-color:#245d59;
-margin-top:14px;
-line-height:1.8;
-}
-#services {display:none}
-.topline {
-display:flex;
-justify-content:space-between;
-align-items:center;
-margin-bottom:20px;
-}
-.smallbtn {
-border:1px solid #ddd;
-background:white;
-padding:10px 14px;
-border-radius:10px;
-}
-.welcome {
-background:var(--teal);
-color:white;
-padding:22px;
-border-radius:17px;
-margin-bottom:20px;
-}
-.welcome h2 {color:white}
-.grid {
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:12px;
-margin-top:20px;
-}
-.service {
-border:0;
-background:white;
-border-radius:17px;
-min-height:145px;
-padding:18px 10px;
-box-shadow:0 5px 20px #1b34400d;
-color:var(--navy);
-font-weight:bold;
-font-size:1.05rem;
-line-height:1.7;
-}
-.service .ico {
-display:block;
-font-size:2.5rem;
-color:var(--teal);
-}
-.detail,.request {
-display:none;
-margin-top:18px;
-background:#f1f7f7;
-border:1px solid #d9eceb;
-border-radius:16px;
-padding:20px;
-line-height:1.8;
-}
-.request {background:white}
-footer {
-text-align:center;
-color:#82909b;
-font-size:.85rem;
-margin-top:28px;
-}
-@media(max-width:520px) {
-.brand h1 {font-size:2.2rem}
-.grid {gap:9px}
-.service {font-size:.95rem}
-}
+:root{--teal:#55a5a2;--navy:#20364d;--ink:#17283b;--muted:#657383}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f8f8;color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.shell{width:min(100% - 32px,760px);margin:auto;padding:25px 0 50px}
+.brand{text-align:center;margin:25px auto 35px}
+.brand h1{font-size:2.5rem;color:var(--navy);margin:0}
+.panel{background:white;border-radius:20px;padding:22px;margin-bottom:18px;box-shadow:0 10px 35px #1b34400d}
+h2,h3{color:var(--navy)}
+.sub,.note{color:var(--muted);line-height:1.8}
+.field{display:block;margin:15px 0;color:var(--navy);font-weight:bold}
+.field input,.field select{display:block;width:100%;margin-top:8px;border:1px solid #d9e0e4;border-radius:12px;padding:14px;background:#fbfcfc}
+.primary{width:100%;border:0;border-radius:13px;background:var(--teal);color:white;padding:15px;font-weight:bold;margin-top:10px}
+.smallbtn{border:1px solid #ddd;background:white;padding:10px 14px;border-radius:10px}
+.message{display:none;padding:12px;border-radius:12px;background:#eaf5f3;color:#245d59;margin-top:14px;line-height:1.8;overflow-wrap:anywhere}
+.welcome{background:var(--teal);color:white;padding:22px;border-radius:17px;margin-bottom:20px;line-height:1.8}
+.welcome h2{color:white}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
+.service{border:0;background:white;border-radius:17px;min-height:135px;padding:18px 10px;box-shadow:0 5px 20px #1b34400d;color:var(--navy);font-weight:bold;line-height:1.7}
+.ico{display:block;font-size:2.3rem;color:var(--teal)}
+.detail,.request{display:none;margin-top:18px;background:#f1f7f7;border:1px solid #d9eceb;border-radius:16px;padding:20px;line-height:1.8}
+.request{background:white}
+#adminPanel,#dashboard{display:none}
+.request-card{padding:14px;border:1px solid #e1e7e9;border-radius:12px;margin:12px 0;line-height:1.9;overflow-wrap:anywhere}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px}
+footer{text-align:center;color:#82909b;font-size:.85rem;margin-top:28px}
+@media(max-width:520px){.brand h1{font-size:2.1rem}.grid{gap:9px}}
 </style>
 </head>
 <body>
@@ -180,120 +41,40 @@ margin-top:28px;
 
 <header class="brand">
 <h1>رفيق الحياة</h1>
-<p>مرحبًا بك في رفيق الحياة</p>
+<p>معًا لحياة أكثر دعمًا وطمأنينة</p>
 </header>
 
-<section class="panel" id="auth">
-
-<div class="tabs">
-<button id="loginTab" class="active">تسجيل الدخول</button>
-<button id="signupTab">إنشاء حساب</button>
-</div>
-
-<div id="loginForm">
-<h2>أهلًا بعودتك</h2>
-<p class="sub">سجّل الدخول للوصول إلى خدمات رفيق الحياة.</p>
-
-<label class="field">البريد الإلكتروني
-<input id="loginEmail" type="email" placeholder="name@example.com">
-</label>
-
-<label class="field">كلمة المرور
-<input id="loginPass" type="password" placeholder="كلمة المرور">
-</label>
-
-<button class="primary" id="loginBtn">تسجيل الدخول</button>
-</div>
-
-<div id="signupForm" hidden>
-<h2>إنشاء حساب جديد</h2>
-
-<label class="field">الاسم الكامل
-<input id="fullName" type="text" placeholder="اكتب اسمك">
-</label>
-
-<label class="field">البريد الإلكتروني
-<input id="signupEmail" type="email" placeholder="name@example.com">
-</label>
-
-<label class="field">كلمة المرور
-<input id="signupPass" type="password" placeholder="6 أحرف على الأقل">
-</label>
-
-<button class="primary" id="signupBtn">إنشاء الحساب</button>
-</div>
-
-<div class="message" id="message"></div>
-
-<p class="note">
-هذه نسخة تجريبية. بيانات الحساب تحفظ في المتصفح فقط.
-</p>
-</section>
-
-<section id="services">
-
-<div class="topline">
-<h2>الخدمات</h2>
-<button class="smallbtn" id="logoutBtn">تسجيل الخروج</button>
-</div>
-
+<section id="publicSite">
 <div class="welcome">
-<h2 id="welcomeName">مرحبًا بك</h2>
+<h2>مرحبًا بك في رفيق الحياة</h2>
 <p>نحن هنا لنكون رفيقًا لك ونقدم لك الدعم والمساندة.</p>
 </div>
 
 <h2>اختر الخدمة المطلوبة</h2>
-
 <div class="grid">
-
-<button class="service" data-service="المرافق اليومي">
-<span class="ico">♙</span>
-المرافق اليومي
-</button>
-
-<button class="service" data-service="الدعم الاجتماعي والنفسي">
-<span class="ico">♡</span>
-الدعم الاجتماعي والنفسي
-</button>
-
-<button class="service" data-service="المحتوى التوعوي">
-<span class="ico">▤</span>
-المحتوى التوعوي
-</button>
-
-<button class="service" data-service="خدمات الطوارئ السريعة">
-<span class="ico">✚</span>
-خدمات الطوارئ السريعة
-</button>
-
-<button class="service" data-service="التواصل السريع">
-<span class="ico">☎</span>
-التواصل السريع
-</button>
-
+<button class="service" data-service="المرافق اليومي"><span class="ico">♙</span>المرافق اليومي</button>
+<button class="service" data-service="الدعم الاجتماعي والنفسي"><span class="ico">♡</span>الدعم الاجتماعي والنفسي</button>
+<button class="service" data-service="المحتوى التوعوي"><span class="ico">▤</span>المحتوى التوعوي</button>
+<button class="service" data-service="خدمات الطوارئ السريعة"><span class="ico">✚</span>خدمات الطوارئ السريعة</button>
+<button class="service" data-service="التواصل السريع"><span class="ico">☎</span>التواصل السريع</button>
 </div>
 
 <div class="detail" id="detail">
 <h3 id="detailTitle"></h3>
-<p>فضلاً عبّئ بيانات العميل في النموذج التالي.</p>
+<p>فضلاً عبّئ بياناتك لإرسال طلب الخدمة.</p>
 </div>
 
 <form class="request" id="requestForm">
-
 <h3>نموذج طلب الخدمة</h3>
-
 <label class="field">اسم العميل
-<input id="clientName" type="text" placeholder="اكتب اسم العميل" required>
+<input id="clientName" type="text" required placeholder="اكتب الاسم">
 </label>
-
 <label class="field">العمر
-<input id="clientAge" type="number" min="1" max="120" placeholder="اكتب العمر" required>
+<input id="clientAge" type="number" min="1" max="120" required placeholder="اكتب العمر">
 </label>
-
 <label class="field">رقم الجوال
-<input id="clientPhone" type="tel" placeholder="05xxxxxxxx" required>
+<input id="clientPhone" type="tel" required placeholder="05xxxxxxxx">
 </label>
-
 <label class="field">الجنس
 <select id="clientGender" required>
 <option value="">اختر الجنس</option>
@@ -301,121 +82,213 @@ margin-top:28px;
 <option value="أنثى">أنثى</option>
 </select>
 </label>
-
 <label class="field">الخدمة المطلوبة
-<input id="selectedService" type="text" readonly>
+<input id="selectedService" type="text" readonly required>
 </label>
-
-<button class="primary" type="submit">إرسال الطلب</button>
-
+<button class="primary" id="sendBtn" type="submit">إرسال الطلب</button>
 <div class="message" id="requestMessage"></div>
-
-<p class="note">
-تنبيه: هذا نموذج تجريبي، يعرض رسالة تأكيد فقط ولا يرسل البيانات إلى قاعدة بيانات.
-</p>
-
+<p class="note">سيتم حفظ بيانات الطلب في قاعدة بيانات الموقع.</p>
 </form>
-
-<footer>رفيق الحياة • معًا لحياة أكثر دعمًا وطمأنينة</footer>
-
 </section>
+
+<section class="panel" id="adminPanel">
+<h2>دخول الإدارة</h2>
+<p class="sub">هذه الصفحة مخصصة لمسؤولة الموقع.</p>
+<label class="field">البريد الإلكتروني
+<input id="adminEmail" type="email" placeholder="البريد المسجل في Supabase">
+</label>
+<label class="field">كلمة المرور
+<input id="adminPassword" type="password" placeholder="كلمة المرور">
+</label>
+<button class="primary" id="adminLogin">تسجيل الدخول</button>
+<button class="smallbtn" id="backBtn" style="margin-top:12px">العودة للموقع</button>
+<div class="message" id="adminMessage"></div>
+</section>
+
+<section class="panel" id="dashboard">
+<div class="topline">
+<h2>طلبات العملاء</h2>
+<button class="smallbtn" id="adminLogout">خروج</button>
+</div>
+<p class="sub">هذه الطلبات المسجلة في قاعدة البيانات.</p>
+<button class="primary" id="refreshBtn">تحديث الطلبات</button>
+<div id="requestsList"></div>
+<div class="message" id="dashboardMessage"></div>
+</section>
+
+<footer>
+رفيق الحياة • معًا لحياة أكثر دعمًا وطمأنينة
+<br>
+<button class="smallbtn" id="showAdmin" style="margin-top:12px">دخول الإدارة</button>
+</footer>
 </main>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const PROJECT_URL = 'https://ycgpdvgtnlnpltxnryoz.supabase.co';
+const PUBLIC_KEY = 'sb_publishable_AoGh2LOop7tT9tEb9Z_fEw_gxXB0lHa';
+const OWNER_ID = '936255bb-97c2-45fc-a98a-300ba82828c0';
+
+const db = window.supabase.createClient(PROJECT_URL, PUBLIC_KEY);
 const $ = id => document.getElementById(id);
 
-function showMessage(text) {
-$('message').textContent = text;
-$('message').style.display = 'block';
+function message(id,text){
+  $(id).textContent = text;
+  $(id).style.display = 'block';
 }
 
-function tab(which) {
-const login = which === 'login';
-$('loginForm').hidden = !login;
-$('signupForm').hidden = login;
-$('loginTab').classList.toggle('active',login);
-$('signupTab').classList.toggle('active',!login);
-$('message').style.display = 'none';
+function hide(id){
+  $(id).style.display = 'none';
 }
 
-$('loginTab').onclick = () => tab('login');
-$('signupTab').onclick = () => tab('signup');
+document.querySelectorAll('[data-service]').forEach(button=>{
+  button.addEventListener('click',()=>{
+    const service = button.dataset.service;
+    $('detailTitle').textContent = service;
+    $('selectedService').value = service;
+    $('detail').style.display = 'block';
+    $('requestForm').style.display = 'block';
+    hide('requestMessage');
+    $('detail').scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+});
 
-function enter(name) {
-$('auth').style.display = 'none';
-$('services').style.display = 'block';
-$('welcomeName').textContent = 'مرحبًا، ' + name;
-}
+$('requestForm').addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(!event.target.reportValidity()) return;
 
-$('signupBtn').onclick = () => {
-const name = $('fullName').value.trim();
-const email = $('signupEmail').value.trim().toLowerCase();
-const pass = $('signupPass').value;
+  const sendBtn = $('sendBtn');
+  sendBtn.disabled = true;
+  sendBtn.textContent = 'جارٍ إرسال الطلب...';
+  hide('requestMessage');
 
-if (!name || !email || pass.length < 6) {
-showMessage('يرجى إدخال جميع البيانات وكلمة مرور من 6 أحرف على الأقل.');
-return;
-}
+  const request = {
+    client_name: $('clientName').value.trim(),
+    age: Number($('clientAge').value),
+    phone: $('clientPhone').value.trim(),
+    gender: $('clientGender').value,
+    service: $('selectedService').value,
+    details: ''
+  };
 
-const users = JSON.parse(localStorage.getItem('rafiqUsers') || '{}');
+  try{
+    const {error} = await db.from('service_requests').insert([request]);
+    if(error) throw error;
 
-if (users[email]) {
-showMessage('هذا البريد مسجل مسبقًا. سجّل الدخول.');
-return;
-}
+    message('requestMessage','تم إرسال طلبك وحفظه بنجاح. شكرًا لثقتك برفيق الحياة.');
+    $('requestForm').reset();
+    $('requestForm').style.display = 'none';
+    $('detail').style.display = 'none';
+  }catch(error){
+    console.error(error);
+    message('requestMessage','تعذر إرسال الطلب. تأكدي من اتصال الإنترنت ثم حاولي مرة أخرى. إذا استمرت المشكلة سنراجع إعدادات قاعدة البيانات.');
+  }finally{
+    sendBtn.disabled = false;
+    sendBtn.textContent = 'إرسال الطلب';
+  }
+});
 
-users[email] = {name,pass};
-localStorage.setItem('rafiqUsers',JSON.stringify(users));
-enter(name);
+$('showAdmin').onclick = ()=>{
+  $('adminPanel').style.display = 'block';
+  $('adminPanel').scrollIntoView({behavior:'smooth'});
+};
+$('backBtn').onclick = ()=>{$('adminPanel').style.display='none';};
+
+$('adminLogin').onclick = async()=>{
+  hide('adminMessage');
+  const email = $('adminEmail').value.trim();
+  const password = $('adminPassword').value;
+
+  if(!email || !password){
+    message('adminMessage','أدخلي البريد الإلكتروني وكلمة المرور.');
+    return;
+  }
+
+  const {data,error} = await db.auth.signInWithPassword({email,password});
+  if(error){
+    message('adminMessage','تعذر تسجيل الدخول. تحققي من البريد وكلمة المرور.');
+    return;
+  }
+
+  if(data.user.id !== OWNER_ID){
+    await db.auth.signOut();
+    message('adminMessage','هذا الحساب ليس حساب إدارة الموقع.');
+    return;
+  }
+
+  $('adminPanel').style.display='none';
+  $('publicSite').style.display='none';
+  $('dashboard').style.display='block';
+  await loadRequests();
 };
 
-$('loginBtn').onclick = () => {
-const email = $('loginEmail').value.trim().toLowerCase();
-const pass = $('loginPass').value;
-const users = JSON.parse(localStorage.getItem('rafiqUsers') || '{}');
+async function loadRequests(){
+  $('requestsList').innerHTML = '';
+  hide('dashboardMessage');
 
-if (!users[email] || users[email].pass !== pass) {
-showMessage('البيانات غير صحيحة أو الحساب غير موجود.');
-return;
+  const {data,error} = await db
+    .from('service_requests')
+    .select('*')
+    .order('created_at',{ascending:false});
+
+  if(error){
+    message('dashboardMessage','تعذر تحميل الطلبات. تحققي من صلاحيات عرض البيانات في Supabase.');
+    return;
+  }
+
+  if(!data || data.length===0){
+    $('requestsList').textContent='لا توجد طلبات حتى الآن.';
+    return;
+  }
+
+  data.forEach(item=>{
+    const card = document.createElement('div');
+    card.className='request-card';
+
+    const title = document.createElement('strong');
+    title.textContent = item.client_name || 'طلب جديد';
+    card.appendChild(title);
+
+    const fields = [
+      'العمر: '+(item.age ?? ''),
+      'الجوال: '+(item.phone || ''),
+      'الجنس: '+(item.gender || ''),
+      'الخدمة: '+(item.service || ''),
+      'تاريخ الطلب: '+(item.created_at ? new Date(item.created_at).toLocaleString('ar-SA') : '')
+    ];
+
+    fields.forEach(value=>{
+      const line = document.createElement('p');
+      line.textContent=value;
+      card.appendChild(line);
+    });
+
+    $('requestsList').appendChild(card);
+  });
 }
 
-enter(users[email].name);
+$('refreshBtn').onclick = loadRequests;
+
+$('adminLogout').onclick = async()=>{
+  await db.auth.signOut();
+  $('dashboard').style.display='none';
+  $('publicSite').style.display='block';
+  $('adminEmail').value='';
+  $('adminPassword').value='';
 };
 
-$('logoutBtn').onclick = () => {
-$('services').style.display = 'none';
-$('auth').style.display = 'block';
-tab('login');
-};
+(async()=>{
+  const {data} = await db.auth.getSession();
+  const user = data.session?.user;
 
-document.querySelectorAll('[data-service]').forEach(button => {
-button.addEventListener('click',() => {
-const service = button.dataset.service;
-
-$('detailTitle').textContent = service;
-$('detail').style.display = 'block';
-$('requestForm').style.display = 'block';
-$('selectedService').value = service;
-$('requestMessage').style.display = 'none';
-
-$('detail').scrollIntoView({
-behavior:'smooth',
-block:'nearest'
-});
-});
-});
-
-$('requestForm').addEventListener('submit',event => {
-event.preventDefault();
-
-if (!$('requestForm').reportValidity()) return;
-
-$('requestMessage').textContent =
-'تم تجهيز طلب الخدمة بنجاح. هذه رسالة تأكيد تجريبية فقط، ولم يتم إرسال البيانات.';
-
-$('requestMessage').style.display = 'block';
-});
+  if(user && user.id===OWNER_ID){
+    $('publicSite').style.display='none';
+    $('dashboard').style.display='block';
+    await loadRequests();
+  }else if(user){
+    await db.auth.signOut();
+  }
+})();
 </script>
-
 </body>
 </html>
