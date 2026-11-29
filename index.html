@@ -29,7 +29,7 @@ h2,h3{color:var(--navy)}
 .ico{display:block;font-size:2.3rem;color:var(--teal)}
 .detail,.request{display:none;margin-top:18px;background:#f1f7f7;border:1px solid #d9eceb;border-radius:16px;padding:20px;line-height:1.8}
 .request{background:white}
-#adminPanel,#dashboard{display:none}
+#adminPanel,#dashboard,#resetPanel{display:none}
 .request-card{padding:14px;border:1px solid #e1e7e9;border-radius:12px;margin:12px 0;line-height:1.9;overflow-wrap:anywhere}
 .topline{display:flex;justify-content:space-between;align-items:center;gap:10px}
 footer{text-align:center;color:#82909b;font-size:.85rem;margin-top:28px}
@@ -101,8 +101,22 @@ footer{text-align:center;color:#82909b;font-size:.85rem;margin-top:28px}
 <input id="adminPassword" type="password" placeholder="كلمة المرور">
 </label>
 <button class="primary" id="adminLogin">تسجيل الدخول</button>
+<button type="button" class="smallbtn" id="forgotPassword" style="margin-top:12px">نسيت كلمة المرور؟</button>
 <button class="smallbtn" id="backBtn" style="margin-top:12px">العودة للموقع</button>
 <div class="message" id="adminMessage"></div>
+</section>
+
+<section class="panel" id="resetPanel">
+<h2>تعيين كلمة مرور جديدة</h2>
+<p class="sub">اكتبي كلمة المرور الجديدة لحساب الإدارة.</p>
+<label class="field">كلمة المرور الجديدة
+<input id="newPassword" type="password" minlength="6" placeholder="6 أحرف على الأقل">
+</label>
+<label class="field">تأكيد كلمة المرور
+<input id="confirmPassword" type="password" minlength="6" placeholder="أعيدي كتابة كلمة المرور">
+</label>
+<button class="primary" id="savePassword">حفظ كلمة المرور الجديدة</button>
+<div class="message" id="resetMessage"></div>
 </section>
 
 <section class="panel" id="dashboard">
@@ -139,6 +153,12 @@ function message(id,text){
 
 function hide(id){
   $(id).style.display = 'none';
+}
+
+function showOnly(section){
+  ['publicSite','adminPanel','dashboard','resetPanel'].forEach(id=>{
+    $(id).style.display = id===section ? 'block' : 'none';
+  });
 }
 
 document.querySelectorAll('[data-service]').forEach(button=>{
@@ -181,7 +201,7 @@ $('requestForm').addEventListener('submit',async event=>{
     $('detail').style.display = 'none';
   }catch(error){
     console.error(error);
-    message('requestMessage','تعذر إرسال الطلب. تأكدي من اتصال الإنترنت ثم حاولي مرة أخرى. إذا استمرت المشكلة سنراجع إعدادات قاعدة البيانات.');
+    message('requestMessage','تعذر إرسال الطلب. تأكدي من اتصال الإنترنت ثم حاولي مرة أخرى.');
   }finally{
     sendBtn.disabled = false;
     sendBtn.textContent = 'إرسال الطلب';
@@ -189,10 +209,66 @@ $('requestForm').addEventListener('submit',async event=>{
 });
 
 $('showAdmin').onclick = ()=>{
-  $('adminPanel').style.display = 'block';
+  showOnly('adminPanel');
   $('adminPanel').scrollIntoView({behavior:'smooth'});
 };
-$('backBtn').onclick = ()=>{$('adminPanel').style.display='none';};
+
+$('backBtn').onclick = ()=>showOnly('publicSite');
+
+$('forgotPassword').onclick = async()=>{
+  hide('adminMessage');
+  const email = $('adminEmail').value.trim();
+
+  if(!email){
+    message('adminMessage','اكتبي بريدك الإلكتروني أولًا.');
+    return;
+  }
+
+  const {error} = await db.auth.resetPasswordForEmail(email,{
+    redirectTo: 'https://eea4686-beep.github.io/rafiq-alhayat-/'
+  });
+
+  if(error){
+    message('adminMessage','تعذر إرسال رابط الاستعادة. حاولي مرة أخرى.');
+  }else{
+    message('adminMessage','تم إرسال رابط استعادة كلمة المرور إلى بريدك. افتحي البريد واضغطي الرابط.');
+  }
+};
+
+db.auth.onAuthStateChange((event,session)=>{
+  if(event==='PASSWORD_RECOVERY'){
+    showOnly('resetPanel');
+  }
+});
+
+$('savePassword').onclick = async()=>{
+  hide('resetMessage');
+  const password = $('newPassword').value;
+  const confirm = $('confirmPassword').value;
+
+  if(password.length<6){
+    message('resetMessage','كلمة المرور يجب أن تكون 6 أحرف على الأقل.');
+    return;
+  }
+
+  if(password!==confirm){
+    message('resetMessage','كلمتا المرور غير متطابقتين.');
+    return;
+  }
+
+  const {error} = await db.auth.updateUser({password});
+
+  if(error){
+    message('resetMessage','تعذر تغيير كلمة المرور. افتحي رابط الاستعادة من البريد مرة أخرى.');
+    return;
+  }
+
+  message('resetMessage','تم تغيير كلمة المرور بنجاح. يمكنك الآن تسجيل الدخول.');
+  $('newPassword').value='';
+  $('confirmPassword').value='';
+  await db.auth.signOut();
+  setTimeout(()=>showOnly('adminPanel'),1800);
+};
 
 $('adminLogin').onclick = async()=>{
   hide('adminMessage');
@@ -216,9 +292,7 @@ $('adminLogin').onclick = async()=>{
     return;
   }
 
-  $('adminPanel').style.display='none';
-  $('publicSite').style.display='none';
-  $('dashboard').style.display='block';
+  showOnly('dashboard');
   await loadRequests();
 };
 
@@ -271,8 +345,7 @@ $('refreshBtn').onclick = loadRequests;
 
 $('adminLogout').onclick = async()=>{
   await db.auth.signOut();
-  $('dashboard').style.display='none';
-  $('publicSite').style.display='block';
+  showOnly('publicSite');
   $('adminEmail').value='';
   $('adminPassword').value='';
 };
@@ -282,8 +355,7 @@ $('adminLogout').onclick = async()=>{
   const user = data.session?.user;
 
   if(user && user.id===OWNER_ID){
-    $('publicSite').style.display='none';
-    $('dashboard').style.display='block';
+    showOnly('dashboard');
     await loadRequests();
   }else if(user){
     await db.auth.signOut();
